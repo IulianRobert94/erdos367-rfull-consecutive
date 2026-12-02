@@ -1,0 +1,11 @@
+r=2 j=1  digits(a_j)=1  B_r(a_j)B_r(a_j-1) >= a_1...a_j : 1   log ratio exponent = 1.9464  (r/(r-1) = 2.0000)
+r=2 j=2  digits(a_j)=3  B_r(a_j)B_r(a_j-1) >= a_1...a_j : 1   log ratio exponent = 1.9994  (r/(r-1) = 2.0000)
+r=2 j=3  digits(a_j)=6  B_r(a_j)B_r(a_j-1) >= a_1...a_j : 1   log ratio exponent = 2.0000  (r/(r-1) = 2.0000)
+r=2 divisibility and inequality ok: 1
+r=4 j=1  digits(a_j)=2  B_r(a_j)B_r(a_j-1) >= a_1...a_j : 1   log ratio exponent = 1.6309  (r/(r-1) = 1.3333)
+r=4 j=2  digits(a_j)=9  B_r(a_j)B_r(a_j-1) >= a_1...a_j : 1   log ratio exponent = 1.4549  (r/(r-1) = 1.3333)
+r=4 j=3  digits(a_j)=37  B_r(a_j)B_r(a_j-1) >= a_1...a_j : 1   log ratio exponent = 1.3765  (r/(r-1) = 1.3333)
+r=4 divisibility and inequality ok: 1
+r=6 j=1  digits(a_j)=3  B_r(a_j)B_r(a_j-1) >= a_1...a_j : 1   log ratio exponent = 1.0000  (r/(r-1) = 1.2000)
+r=6 j=2  digits(a_j)=19  B_r(a_j)B_r(a_j-1) >= a_1...a_j : 1   log ratio exponent = 1.1760  (r/(r-1) = 1.2000)
+r=6 divisibility and inequality ok: 1

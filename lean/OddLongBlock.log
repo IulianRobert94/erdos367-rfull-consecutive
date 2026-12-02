@@ -1,0 +1,4 @@
+'OddLongBlock.key_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLongBlock.ladder_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLongBlock.ladder_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+bash build.sh OddLongBlock  3.47s user 6.47s system 25% cpu 39.476 total

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite Iulian Robert Andrei for these results. Claude (Anthropic) assisted with the constructions, the proofs, the Lean formalisations and the verification."
+title: "The r-full parts of two consecutive integers: unconditional lower bounds attaining the abc exponent r/(r-1) for even r and for r = 3, 5 (Erdős problem #367)"
+authors:
+  - family-names: "Andrei"
+    given-names: "Iulian Robert"
+    affiliation: "Independent researcher, Bucharest, Romania"
+    email: "andreiiulianrobert@gmail.com"
+    website: "https://github.com/IulianRobert94"
+repository-code: "https://github.com/IulianRobert94/erdos367-rfull-consecutive"
+version: "1.0.0"
+date-released: "2026-12-02"

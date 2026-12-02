@@ -1,0 +1,4 @@
+'RFullLadder.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RFullLadder.main_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RFullLadder.lad_lt_succ' depends on axioms: [propext, Quot.sound]
+'RFullLadder.lad_ge_pow' depends on axioms: [propext, Quot.sound]

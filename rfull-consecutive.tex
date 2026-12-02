@@ -1,0 +1,393 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\hypersetup{pdftitle={The r-full parts of two consecutive integers: unconditional lower bounds attaining the abc exponent r/(r-1) for even r and r = 3, 5},pdfauthor={Iulian Robert Andrei}}
+\title{The $r$-full parts of two consecutive integers:\\ unconditional lower bounds attaining the $abc$ exponent\\ $r/(r-1)$ for even $r$ and for $r=3,5$}
+\author{Iulian Robert Andrei\\[2pt]\small Independent researcher, Bucharest, Romania}
+\date{2 December 2026 \quad (preprint draft; not peer-reviewed)}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $r\ge2$ let $B_r(m)$ be the $r$-full part of $m$, the product of the prime powers $p^a\,\|\,m$ with $a\ge r$.
+Erd\H{o}s and Graham asked for upper and lower bounds for $\prod_{n\le m<n+k}B_r(m)$ (Erd\H{o}s problem \#367).
+Assuming the $abc$ conjecture, this product is $\ll n^{r/(r-1)+\varepsilon}$ for every fixed $k$. We study mainly
+\textbf{two consecutive integers ($k=2$)} and prove \textbf{unconditional lower bounds}: for every even $r$,
+$B_r(n)B_r(n+1)\ge n^{r/(r-1)-o(1)}$ infinitely often (and $\limsup B_r(n)B_r(n+1)/n^{r/(r-1)}=\infty$ for even $r\ge4$);
+for $r=3$ and $r=5$, $B_3(n)B_3(n+1)>1.24\,n^{3/2}$ and $B_5(n)B_5(n+1)>n^{5/4}/2000$ infinitely often.
+\textbf{Equality} of the exponent, $\limsup\log(B_r(n)B_r(n+1))/\log n=r/(r-1)$, then \textbf{follows only under $abc$}.
+For $r=7$ we obtain \textbf{only a partial record}, the exponent $351/301$, still below $7/6$, and for every odd $r\ge7$ a
+bound slightly above the previous one; the exact exponent for odd $r\ge7$ remains open. For blocks of length $k\to\infty$
+the exponent $r/(r-1)$ is approached for every odd $r$. The previous lower bounds for $k=2$ were the exponent $(r+1)/r$
+(Shorey--Tijdeman), and $1+(r+1)/r^2$ for all $r$ and $40/27$ for $r=3$, claimed by S.~Hughes on the problem's forum
+(10 June 2026). The constructions are explicit: ladders of perfect $r$-th powers, Pell-type polynomial identities in the
+spirit of Danilov and Elkies, and rational Shabat polynomials.
+\end{abstract}
+
+\section{Introduction}
+
+Let $B_r(m)=\prod_{p^a\| m,\ a\ge r}p^a$. Erd\H{o}s and Graham \cite[p.~68]{ErGr80} asked whether
+$\prod_{n\le m<n+k}B_2(m)\ll n^{2+o(1)}$ for every fixed $k$ (problem \#367 in \cite{EP}), and wrote that it would be
+interesting to find upper and lower bounds for the analogous product with $B_r$, $r\ge3$. The problem page
+\cite{EP} phrases the $B_r$ question as follows: is it true that, for every fixed $r,k\ge2$ and $\varepsilon>0$,
+\[\limsup_{n\to\infty}\frac{\prod_{n\le m<n+k}B_r(m)}{n^{1+\varepsilon}}=\infty\,?\]
+Problem \#935 (Erd\H{o}s, reference [Er76d] in \cite{EP})
+asks the corresponding questions for the $r$-full part $Q_r$ of $n(n+1)\cdots(n+\ell)$. For $r\ge2$ and $\ell\ge1$ put
+\[
+E_r(\ell)=\limsup_{n\to\infty}\frac{\log\prod_{i=0}^{\ell}B_r(n+i)}{\log n}\qquad(\text{a block of }\ell+1\text{ integers}).
+\]
+Since $B_r\ge1$, $E_r(\ell)$ is non-decreasing in $\ell$. Our results identify the threshold in the \#367 question:
+under $abc$ the answer is ``yes'' exactly for $\varepsilon<1/(r-1)$ (and also for $\varepsilon=1/(r-1)$ when $r\ge4$ is even)
+for even $r$ and every $k\ge2$, for $r\in\{3,5\}$ and every $k\ge2$ (including the endpoint, with a constant), and for
+odd $r$ once $k$ is large in terms of $\varepsilon$.
+
+\paragraph{Upper bound (conditional, known).} Under $abc$, $\rad\bigl(n(n+1)\cdots(n+\ell)\bigr)\gg_{\ell,\varepsilon}
+n^{\ell-\varepsilon}$ (Langevin \cite{La93}; see also Granville \cite{Gr98}). Write $n(n+1)\cdots(n+\ell)=QR$ with $Q$ its
+$r$-full part. Since $\rad(Q)\le Q^{1/r}$, $\rad(QR)\le Q^{1/r}R=n^{\ell+1+o(1)}Q^{1/r-1}$, hence
+$Q\ll n^{r/(r-1)+\varepsilon}$. So $abc$ implies $E_r(\ell)\le r/(r-1)$ for every $\ell$. This is
+\cite[Theorem~8.1(a)]{ShTi}; see also \cite[Prop.~3.3]{dWvdW}.
+
+\paragraph{Lower bounds (known).} For $r=2$ the Pell numbers give $E_2(1)=2$. For three consecutive integers van Doorn
+showed $\prod_{n\le m<n+3}B_2(m)\gg n^2\log n$ infinitely often, and Hughes strengthened this (forum of \cite{EP}, \#367).
+For $r\ge3$ the exponent $(r+1)/r$ for two terms appears in \cite[eq.~(15)]{ShTi}, where the authors remark that the
+$abc$ bound is ``not far from the best possible''; it was formalised in Lean by S.~Hughes \cite{Hu26b}. In a comment of
+10 June 2026 on the discussion thread of problem \#367 \cite{Hu26}, Hughes claims the exponent $1+(r+1)/r^2$ for every
+$r$ and $k$, and for $r=3$, two terms, $40/27\le E_3(1)\le3/2$ (the upper bound under $abc$); he remarks that rational
+identities of growing degree of a certain shape would ``pin'' the exponent at $3/2$. These were the best lower bounds
+we found; nothing later appears on the thread or, as far as we could find, on arXiv (checked 2 December 2026).
+
+\paragraph{Results.}
+
+\begin{theorem}[even $r$, two terms]\label{thmA}
+Let $r\ge2$ be even. Put $a_0=2$ and $a_{j+1}=(2a_j-1)^r$. Then for every $j\ge1$
+\[
+B_r(a_j-1)\,B_r(a_j)\ \ge\ a_1a_2\cdots a_j\ \ge\ C_r^{-1}\,2^{-jr/(r-1)}\,a_j^{\,r/(r-1)}
+\]
+for a constant $C_r$ depending only on $r$; here $2^{-jr/(r-1)}=(\log a_j)^{-\frac{r}{r-1}\frac{\log2}{\log r}+o(1)}$.
+Hence $E_r(1)\ge r/(r-1)$, and $E_r(\ell)=r/(r-1)$ for every $\ell\ge1$ under $abc$. If $r\ge4$, then
+$B_r(n)B_r(n+1)\ge n^{r/(r-1)}(\log n)^{c_r+o(1)}$ infinitely often, with $c_r=\bigl(1+v_2(r)-\tfrac{r}{r-1}\bigr)\tfrac{\log2}{\log r}>0$.
+\end{theorem}
+
+\begin{theorem}[$r=3$ and $r=5$, two terms]\label{thmP}
+(i) For all integers $x,w$,
+\[
+64x^3w+(x-w)^3(9x-w)=(3x^2+6xw-w^2)^2 .
+\]
+Let $(x_0,w_0)=(0,1)$ and $(x_{k+1},w_{k+1})=(x_k+2w_k,\,6x_k+13w_k)$. Then $3x_k^2+6x_kw_k-w_k^2=-1$, so $n_k=64x_k^3w_k$
+and $n_k-1$ are consecutive, and $B_3(n_k-1)B_3(n_k)\ge64|x_k|^3|x_k-w_k|^3>1.2408\,n_k^{3/2}$ for all $k\ge1$.
+The first pair is $6655=5\cdot11^3$, $6656=2^9\cdot13$.
+
+(ii) Let $A=11y^2-z^2$, $m=88y^2-18yz+z^2$, $g=17y^2+3yz-z^2$ and
+$L=1418891y^7+839204y^6z-130548y^5z^2-131340y^4z^3+1815y^3z^4+7458y^2z^5+77yz^6-154z^7$. Then
+\[
+27\,y^5L=A^5m+g^6 .
+\]
+Let $(y_0,z_0)=(0,1)$ and $(y_{k+1},z_{k+1})=(3y_k+z_k,\,17y_k+6z_k)$. Then $g(y_k,z_k)=-1$, so $n_k=A^5m$ and $n_k+1=27y_k^5L$
+are consecutive (both negative), and with $N_k=\min(|n_k|,|n_k+1|)$,
+$B_5(|n_k|)B_5(|n_k+1|)\ge y_k^5|A|^5>N_k^{5/4}/2000$ for all $k\ge1$. The first pair is $156249999$, $156250000=2^4\cdot5^{10}$.
+
+Hence $E_3(1)=3/2$ and $E_5(1)=5/4$ under $abc$, the lower bounds being unconditional, and in the \#367 question the
+endpoint $\varepsilon=1/(r-1)$ is attained for $r=3,5$.
+\end{theorem}
+
+\begin{theorem}[odd $r$, long blocks]\label{thmB}
+Let $r\ge3$ be odd. Put $b_0=0$ and $b_{i+1}=(2b_i+(-1)^i)^r$ (so $b_1=b_2=1$, $b_3=3^r$), and $N_0=2$,
+$N_{j+1}=\bigl(2(N_j+(j\bmod 2))-1\bigr)^r$. Then for all $L\ge1$ and $J\ge L+1$, with $n=N_J$,
+\[
+\prod_{m=n-b_L}^{n+b_L}B_r(m)\ \ge\ \prod_{i=0}^{L}N_{J-i}\ \ge\ 2.5^{-Lr/(r-1)}\,n^{1+1/r+\cdots+1/r^{L}}.
+\]
+Hence $E_r(2b_L)\ge\sum_{i=0}^{L}r^{-i}$, so $\lim_{\ell\to\infty}E_r(\ell)\ge r/(r-1)$, with equality under $abc$.
+\end{theorem}
+
+\begin{theorem}[odd $r\ge7$, two terms: a partial record]\label{thmE}
+For every odd $r\ge3$, $E_r(1)\ge\dfrac{r^3+r+1}{r^3-r^2+r}=\dfrac{r}{r-1}-\dfrac{1}{(r-1)r(r^2-r+1)}$. For $r=7$ this is
+$351/301\approx1.166113$, above the previous $57/49\approx1.163265$ but below $7/6\approx1.166667$.
+\end{theorem}
+
+For example, for $r=3$ a block of $148\,905$ consecutive integers reaches the exponent $121/81\approx1.494$ by
+Theorem~\ref{thmB}, while Theorem~\ref{thmP} reaches $3/2$ with two.
+
+\section{Elementary facts}
+
+\begin{lemma}\label{mono}
+(i) $B_r(xy)=B_r(x)B_r(y)$ if $\gcd(x,y)=1$. (ii) If $x\mid y$ and $y\ne0$ then $B_r(x)\mid B_r(y)$.
+(iii) If $d^r\mid m\ne0$ then $d^r\mid B_r(m)$.
+\end{lemma}
+\begin{proof}
+(i) is clear from the definition. (ii) If $v_p(x)\ge r$ then $v_p(y)\ge v_p(x)\ge r$, so $p^{v_p(x)}$ divides
+$p^{v_p(y)}$, which divides $B_r(y)$. (iii) Every $p\mid d$ has $v_p(m)\ge r\,v_p(d)\ge r$.
+\end{proof}
+
+\begin{lemma}\label{div}
+(i) If $r$ is even and $y=2a-1$, then $4a(a-1)=y^2-1$ divides $y^r-1$.
+(ii) If $r$ is odd, then $t+c$ divides $(2t-1)^r+(2c+1)^r$ for all integers $t,c$.
+\end{lemma}
+\begin{proof}
+(i) $y^2-1$ divides $y^{r}-1$ because $r$ is even. (ii) $x+y$ divides $x^r+y^r$ for odd $r$, and
+$(2t-1)+(2c+1)=2(t+c)$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thmA}}
+
+Let $P_j=B_r(a_j)B_r(a_j-1)$ and $N=a_{j+1}=(2a_j-1)^r$. Since $N$ is an $r$-th power, $B_r(N)=N$.
+By Lemma~\ref{div}(i), $a_j(a_j-1)$ divides $N-1$, and $\gcd(a_j,a_j-1)=1$, so Lemma~\ref{mono} gives
+$B_r(N-1)\ge B_r(a_j(a_j-1))=P_j$. Hence $P_{j+1}\ge a_{j+1}P_j$, and since $P_0=B_r(2)B_r(1)=1$,
+$P_j\ge a_1\cdots a_j$.
+
+For the size, $a_j<(2a_{j-1})^r$ gives $\log a_{j-1}>r^{-1}\log a_j-\log2$, and by induction
+$\log a_{j-i}\ge r^{-i}\log a_j-\tfrac{r}{r-1}\log2$. Summing over $0\le i<j$,
+\[
+\log(a_1\cdots a_j)\ \ge\ \tfrac{r}{r-1}(1-r^{-j})\log a_j-\tfrac{jr}{r-1}\log 2 .
+\]
+Also $r^{-j}\log a_j$ is bounded, since $\log a_{j}\le r\log a_{j-1}+r\log2$. This gives the displayed bound, and
+$\log a_j\asymp r^j$ gives the stated form of $2^{-jr/(r-1)}$. So $E_r(1)\ge r/(r-1)$.
+
+\emph{The case $r\ge4$.} For odd $y$ and even $r$, the lifting-the-exponent lemma gives
+$v_2(y^r-1)=v_2(y-1)+v_2(y+1)+v_2(r)-1$. With $y=2a_j-1$ this reads
+$v_2(a_{j+1}-1)=1+v_2(a_j(a_j-1))+v_2(r)$. For $j\ge1$ the number $a_j$ is odd, so
+$v_2(a_{j+1}-1)=v_2(a_j-1)+1+v_2(r)$, which grows linearly in $j$. Once $v_2(a_j-1)\ge r$, the full power of $2$
+in $a_{j+1}-1$ lies in $B_r(a_{j+1}-1)$, and the step above improves to $P_{j+1}\ge2^{1+v_2(r)}a_{j+1}P_j$.
+Each step then gains $2^{1+v_2(r)}\ge4$, while the size estimate loses only $2^{r/(r-1)}\le 2^{4/3}<4$ per step;
+the net gain $2^{(1+v_2(r)-r/(r-1))j}$ is $(\log a_j)^{c_r+o(1)}$. (For $r=2$ the gain and the loss are both $4$,
+consistent with the Pell case.) Numerically, for $r=4$, $P_j/a_j^{4/3}=3.76,\ 11.8,\ 37.6$ for $j=1,2,3$. \qed
+
+\section{Proof of Theorem \ref{thmP}}
+
+Both identities are checked by direct expansion. In (i) the automorph $(x,w)\mapsto(x+2w,6x+13w)$ preserves the form
+$Q=3x^2+6xw-w^2$ (discriminant $48$), and $Q(0,1)=-1$, so $Q(x_k,w_k)^2=1$ and $n_k-1=-(x_k-w_k)^3(9x_k-w_k)$. By
+Lemma~\ref{mono}(iii), $(4x_k)^3\mid B_3(n_k)$ and $(x_k-w_k)^3\mid B_3(n_k-1)$. With $\sigma=w/x$,
+\[
+\frac{64|x|^3|x-w|^3}{(64x^3w)^{3/2}}=\frac{|1-\sigma|^3}{8\,\sigma^{3/2}},
+\]
+and along the orbit $\sigma_k=w_k/x_k$ decreases to the fixed point $3+\sqrt{12}$ of $\sigma\mapsto(6+13\sigma)/(1+2\sigma)$,
+where the ratio equals $1.240806\ldots$; it is $1.254955\ldots$ at $k=1$ and decreases monotonically.
+
+In (ii) the automorph $(y,z)\mapsto(3y+z,17y+6z)$ preserves $g$ (discriminant $77$), and $g(0,1)=-1$, so $g^6=1$ along the
+orbit and $n_k+1=27y_k^5L$. By Lemma~\ref{mono}(iii), $A^5\mid B_5(|n_k|)$ and $y_k^5\mid B_5(|n_k+1|)$. With $t=z/y$,
+$A=y^2(11-t^2)$ and $m=y^2\bigl((t-9)^2+7\bigr)$, so
+\[
+\frac{y^5|A|^5}{|n|^{5/4}}=\Bigl[(t^2-11)\bigl((t-9)^2+7\bigr)\Bigr]^{-5/4},
+\]
+and $t_k$ stays in $(\theta,6]$ with $\theta=(3+\sqrt{77})/2$ the fixed point of $t\mapsto(17+6t)/(3+t)$; on this interval
+$t^2-11\le25$ and $(t-9)^2+7<16.7$, so the bracket is below $420$ and the ratio exceeds $420^{-5/4}>1/2000$ (and $N_k\le|n_k|$);
+the limit value is $5.68\ldots\cdot10^{-4}$. Both $n_k$ and
+$n_k+1$ are negative ($A<0$, $m>0$, $L<0$ on the orbit), so $|n_k|$ and $|n_k+1|$ are consecutive positive integers. \qed
+
+\begin{remark}[metoda folosită]
+The identities come from Belyi maps with two poles of equal order that are conjugate over a real quadratic field,
+combined with the Pell equation, as in Danilov's and Elkies's constructions for Hall's conjecture \cite{Da82,El00}. For
+$r=5$ the map $27y^5L/g^6$ has ramification $[5,1^7]$ over $0$, $[5,5,1^2]$ over $1$ and $[6,6]$ over $\infty$; the
+corresponding dessin is unique, hence defined over $\mathbb Q$. Riemann--Hurwitz for such passports gives the exponent
+$r/(r-1)$ exactly. For odd $r\ge7$ we did not find a rational dessin of this kind.
+\end{remark}
+
+\section{A second construction for $r=3$: an iterated quintic}
+
+\begin{theorem}[$r=3$, iterated quintic]\label{thmC}
+Let $p(t)=-2624400t^5+1822500t^4-510300t^3+72000t^2-5120t+147$, $q(t)=60t^2-15t+1$, $c(t)=810t^2-225t+16$,
+$n(t)=10^4t^3q(t)$. Put $t_0=1$, $t_{k+1}=p(t_k)$ and $n_k=n(t_k)$. Then $|n_k|$ and $|n_k-1|$ are consecutive positive
+integers and
+\[
+B_3(|n_k|)\,B_3(|n_k-1|)\ \ge\ 10^4\,4^k\,|t_k|^3\prod_{j<k}|c(t_j)|^3\,|10t_k-1|^3\ \ge\ C\,2^{-k}\,|n_k|^{3/2},
+\]
+for an absolute constant $C>0$ (numerically $C=e^{-3.75646\ldots}\approx0.0234$, attained at $k=0$). Since $\log|n_k|\asymp5^k$, this is
+$\gg|n_k|^{3/2}(\log|n_k|)^{-\log2/\log5}$. Hence $E_3(1)\ge3/2$, and $E_3(\ell)=3/2$ for every $\ell\ge1$ under $abc$.
+\end{theorem}
+
+\begin{proof}
+
+Put $\rho(t)=3240t^2-990t+79$. Direct expansion gives the two polynomial identities
+\[
+\text{(I)}\quad q(p(t))=4\,c(t)^3\,q(t)\,\rho(t),\qquad\qquad \text{(II)}\quad n(t)-1=(10t-1)^3(600t^2+30t+1).
+\]
+(Identity (II) is $s(z)-1=(z-1)^3(6z^2+3z+1)$ for $s(z)=6z^5-15z^4+10z^3=n(z/10)$.) All coefficients of $p$ except the
+constant $147$ are divisible by $10$, so $t_k\equiv7\pmod{10}$ for $k\ge1$; in particular $t_k\ne0$ and $10t_k\ne1$.
+The discriminant of $q$ is $-15$, so $q>0$ on $\mathbb R$ and $n_k$ has the sign of $t_k$; hence $|n_k|$ and $|n_k-1|$
+are consecutive positive integers. Iterating (I),
+\[
+q(t_k)=4^k\prod_{j<k}c(t_j)^3\rho(t_j)\cdot q(1),\qquad\text{so}\qquad n_k=10^4\,4^k\,t_k^3\prod_{j<k}c(t_j)^3\rho(t_j)\cdot 46.
+\]
+Let $D=t_k\prod_{j<k}c(t_j)$. Each $t_j$ and each $c(t_j)$ is odd and prime to $5$, so $\gcd(D,10)=1$, and
+$10^4\,4^k\,D^3$ divides $n_k$. The exponents of $2$ and $5$ in $n_k$ are at least $4$, so $B_3(n_k)$ contains the full
+$2$- and $5$-parts of $n_k$, and $D^3\mid B_3(n_k)$ by Lemma~\ref{mono}(iii). By Lemma~\ref{mono}(i),
+$B_3(n_k)\ge10^4\,4^k|D|^3$. By (II), $(10t_k-1)^3\mid n_k-1$, so $B_3(n_k-1)\ge|10t_k-1|^3$. (The factor $46=q(1)$
+even gives an extra factor $2$; at $k=0,1$ the true product is exactly twice the certificate.)
+
+\emph{Size.} Let $W_k=10^4\,4^k|t_k|^3\prod_{j<k}|c(t_j)|^3|10t_k-1|^3$ be the certificate and $R_k=W_k/|n_k|^{3/2}$.
+Write $T_k=|t_k|$. For $k\ge1$, $T_{k+1}=1620^2T_k^5(1+O(1/T_k))$ (note $2624400=1620^2$), $|c(t_k)|=810T_k^2(1+O(1/T_k))$
+and $|n_k|=6\cdot10^5T_k^5(1+O(1/T_k))$. Hence
+\[
+\frac{R_{k+1}}{R_k}=\frac{4\cdot810^3\,T_k^6\,(T_{k+1}/T_k)^{6}}{(T_{k+1}/T_k)^{15/2}}\bigl(1+O(1/T_k)\bigr)
+=\frac{4\cdot810^3}{1620^3}\bigl(1+O(1/T_k)\bigr)=\frac12\bigl(1+O(1/T_k)\bigr).
+\]
+Since $\sum_k1/T_k<\infty$, $R_k\asymp2^{-k}$. Numerically, $\log R_k+k\log2=-3.615883\ldots$ for $k=1,\dots,6$ and
+$-3.75646\ldots$ for $k=0$, which gives the constant $C$.
+\end{proof}
+
+\begin{remark}[a second proof of $E_3(1)\ge3/2$]
+Instead of following the orbit of $t_0=1$, fix $k$ and specialise at an arbitrary integer $t$. The same identities show
+that $n(p^{k}(t))$ and $n(p^{k}(t))-1$ are divisible by cubes of integer polynomials in $t$ of total degree
+$\tfrac32(5^{k+1}-1)$, while $\deg n(p^k(t))=5^{k+1}$. Letting $t\to\infty$ gives
+$E_3(1)\ge\tfrac32(1-5^{-(k+1)})$ for every $k$; already $k=2$ gives $1.488>40/27$. This is the growing-degree family
+anticipated by Hughes. The single orbit of Theorem~\ref{thmC} gives the sharper loss $(\log n)^{-\log2/\log5}$.
+\end{remark}
+
+\begin{remark}[where $p$ comes from]
+Put $\hat P(z)=10\,p(z/10)$ and $\Phi_k=s\circ\hat P^{\,k}$. The quintic $\hat P$ has exactly two critical points, each of
+multiplicity $2$ (indeed $\hat P'(z)=\mathrm{const}\cdot(81z^2-225z+160)^2$), with critical values the two
+complex-conjugate simple points $u,\bar u=(15\pm\sqrt{-15})/12$ of $s$ over $\{0,1\}$; moreover $\hat P$ fixes $u$ and
+$\bar u$, and $u,\bar u$ are not critical points of $\hat P$. Consequently $\Phi_k$ is a Shabat polynomial over $\mathbb Q$
+of degree $5^{k+1}$ all of whose critical points have local degree $3$ (a ``trivalent tree''): critical points of
+$\hat P^{\,k}$ map to the simple points $u,\bar u$ of $s$, and preimages of the critical points $0,1$ of $s$ are not
+critical for $\hat P^{\,k}$. We checked this directly up to degree $625$. Composition of trees and rationality through
+conjugate critical values are classical \cite{AZ98,PZ15}, as is iterating post-critically finite maps \cite{Pi00,DBM18};
+we did not find this particular rational trivalent family in the literature.
+\end{remark}
+
+\section{Proof of Theorem \ref{thmB}}
+
+Write $s_j=j\bmod2$. For $i\le J$ define offsets by $\mathrm{off}(i,i)=0$ and
+$\mathrm{off}(i,J+1)=\bigl(2(\mathrm{off}(i,J)-s_J)+1\bigr)^r$.
+
+\emph{Claim: $N_i\mid N_J+\mathrm{off}(i,J)$ for $i\le J$.} By induction on $J$; the case $J=i$ is trivial. Apply
+Lemma~\ref{div}(ii) with $t=N_J+s_J$ and $c=\mathrm{off}(i,J)-s_J$. Then $t+c=N_J+\mathrm{off}(i,J)$, which is divisible
+by $N_i$, and $(2t-1)^r+(2c+1)^r=N_{J+1}+\mathrm{off}(i,J+1)$.
+
+\emph{Closed form.} We show by induction on $m=J-i\ge1$ that $\mathrm{off}(i,i+m)=\sigma_i\,b_m$ with
+$\sigma_i=(-1)^{s_i}$. For $m=1$: $\mathrm{off}(i,i+1)=(1-2s_i)^r=\sigma_i=\sigma_ib_1$. If
+$\mathrm{off}(i,J)=\sigma_ib_m$ with $J=i+m$, then $s_J=s_i$ if $m$ is even and $1-s_i$ if $m$ is odd, and a direct
+check of the four cases gives $2(\sigma_ib_m-s_J)+1=\sigma_i\bigl(2b_m+(-1)^m\bigr)$, whose $r$-th power is
+$\sigma_ib_{m+1}$ ($r$ odd). Hence at level $J$ the lineages of ages $0,1,\dots,L$ sit at the offsets
+$0,\ \sigma_{J-1}b_1,\ \sigma_{J-2}b_2,\dots,\sigma_{J-L}b_L$, with alternating signs $\sigma_{J-m}$. These are
+distinct: $b_1=b_2=1$ carry opposite signs, and $b_m$ increases strictly for $m\ge2$. All lie in $[-b_L,b_L]$.
+
+\emph{Positivity.} $N_1=3^r$ and $N_{j+1}\ge(2N_j-1)^r\ge N_j^r$, so $N_j\ge3^{r^j}$ for $j\ge1$. Also
+$b_{i+1}\le(3b_i)^r$ for $i\ge1$ gives $\log_3b_i\le(r^i-r)/(r-1)<r^i$, so $b_L<3^{r^L}\le N_L<N_J$ for $J>L$; all
+positions $n+\mathrm{off}$ are positive.
+
+\emph{$r$-full parts.} For $J-i\ge1$, $N_{J-i}$ is the $r$-th power of an integer $\ge3$. By Lemma~\ref{mono}(iii) each of
+the $L+1$ distinct positions $N_J+\mathrm{off}(J-i,J)$ has $B_r\ge N_{J-i}$, and $B_r\ge1$ elsewhere in the block, which
+gives the first inequality.
+
+\emph{Size.} $2(N_j+s_j)-1\le2.5N_j$, so $\log N_{J-i}\ge r^{-i}\log N_J-\tfrac{r}{r-1}\log2.5$. Summing over
+$0\le i\le L$ gives the second inequality. Letting $J\to\infty$ with $L$ fixed gives $E_r(2b_L)\ge\sum_{i\le L}r^{-i}$;
+since $E_r(\ell)$ is non-decreasing in $\ell$, $\lim_{\ell\to\infty}E_r(\ell)\ge r/(r-1)$. \qed
+
+\section{Proof of Theorem \ref{thmE}}
+
+\begin{lemma}\label{tree}
+Let $r\ge3$ be odd and $R(y)=\int_0^1(1-yt^r)^{r-1}\,dt=\sum_{j=0}^{r-1}\binom{r-1}{j}\frac{(-y)^j}{rj+1}$. Then
+$R+ryR'=(y-1)^{r-1}$, $R(0)=1$, $R(1)>0$, and $R$ has simple roots. Put $Q=y\,(R/R(1))^r$. Then
+$Q'=R^{r-1}(y-1)^{r-1}/R(1)^r$, $Q(1)=1$, $Q(0)=0$ with a simple zero, and $(Q-1)/(y-1)^r$ has simple roots, none equal
+to $0$ or $1$.
+\end{lemma}
+\begin{proof}
+The first identity is a comparison of coefficients. A double root $\rho$ of $R$ would give $(\rho-1)^{r-1}=0$, i.e.
+$\rho=1$, but $R(1)=\int_0^1(1-t^r)^{r-1}dt>0$. The formula for $Q'$ follows from the first identity, so the only
+critical points of $Q$ are the roots of $R$ (where $Q=0$) and $1$ (where $Q=1$, with order exactly $r$ since $R(1)\ne0$).
+Hence the other roots of $Q-1$ are simple, and $0$ is not among them because $Q(0)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmE}]
+Choose a positive integer $c$ with $A=cR\in\mathbb Z[y]$ and put $M=A(1)=cR(1)$, so $Q=y(A/M)^r$. Then
+$yA^r-M^r=M^r(Q-1)$ is divisible by $(y-1)^r$, and $V=(yA^r-M^r)/(y-1)^r\in\mathbb Z[y]$ (division by a monic
+polynomial), i.e. $y\,A(y)^r-(y-1)^rV(y)=M^r$. For $r=7$ one may take $c=164604$, $A(y)=3828y^6-27434y^5+85140y^4-149640y^3+164604y^2-123453y+164604$,
+$M=7^6$, and $V$ of degree $36$. For $x\equiv0\pmod M$ put $m=xA(x^r)/M\in\mathbb Z$ and $n=m^r$. Then
+$M^r(n-1)=(x^r-1)^rV(x^r)$ and $\gcd(x^r-1,M)=1$, so $(x^r-1)^r\mid n-1$, while $B_r(n)=n$.
+
+\emph{Hensel step (as in \cite{Hu26}).} By Lemma~\ref{tree}, $V$ has simple roots and $V(0)=M^r\ne0$, so $W(x)=V(x^r)$
+has nonzero discriminant. By Schur's theorem $W$ has a root modulo infinitely many primes $\ell$; for
+$\ell\nmid M\,\mathrm{lc}(W)\,\mathrm{disc}(W)$ the root is simple and lifts to $x_1$ with $\ell^r\mid W(x_1)$. Choose
+$x\equiv0\pmod M$, $x\equiv x_1\pmod{\ell^r}$ in $[M\ell^r,2M\ell^r)$. Then $(\ell(x^r-1))^r\mid n-1$, and
+\[
+B_r(n-1)B_r(n)\ \ge\ n\,\ell^r(x^r-1)^r\ \gg\ n\,x^{r^2+1}.
+\]
+Since $n\ll x^{D}$ with $D=r(r^2-r+1)$, this gives the exponent $1+(r^2+1)/D=(r^3+r+1)/(r^3-r^2+r)$. For $r=7$,
+$n\le K_0^7x^{301}$ with $K_0=718703/7^6$ (the sum of the absolute values of the coefficients of $A$, over $7^6$), and the
+bound reads $B_7(n-1)B_7(n)\ge e^{-19.33}n^{351/301}$. \qed
+\end{proof}
+
+\begin{remark}
+$Q$ is an $r$-valent Shabat polynomial over $\mathbb Q$ (one white $r$-vertex, $r-1$ black $r$-vertices and one black
+leaf); this tree is the only one with its ramification data, which explains its rationality. Composing with $x^r$ at the
+rational leaf $y=0$ keeps $r$-valence. A rational $r$-valent tree for odd $r$ is monotone on $\mathbb R$, so it has at most
+one rational leaf, and the construction cannot be iterated. A rational Pell-type map as in Theorem~\ref{thmP} would give
+the exact exponent; for $r=7$ a search modulo primes found none of degree $\le30$ (evidence only).
+\end{remark}
+
+\section{Further remarks}
+
+\begin{remark}[odd $r\ge7$]
+For odd $r\ge7$ and a fixed number of terms the exact value of $E_r(\ell)$ remains open. The ladder of
+Theorem~\ref{thmA} does not work there because $y+1$ does not divide $y^r-1$ for odd $r$, so one cannot absorb two
+consecutive integers into a single neighbour of an $r$-th power; and a fixed block in Theorem~\ref{thmB} keeps only
+finitely many lineages. Theorem~\ref{thmE} narrows the gap but does not close it.
+\end{remark}
+
+\begin{remark}[problem \#935 with $Q_r$]
+Since $\prod_{i}B_r(n+i)\le Q_r\bigl(n(n+1)\cdots(n+\ell)\bigr)$, all three lower bounds hold for $Q_r$. Under $abc$,
+for $r\ge3$ the three questions of \#935 with $Q_2$ replaced by $Q_r$ therefore have the answers yes, no ($Q_r=o(n^2)$,
+immediate from the known upper bound) and yes, while the natural normalisation is $n^{r/(r-1)}$, which is attained for
+even $r$ and $r\in\{3,5\}$ with $\ell=1$, and for every $r$ in the limit $\ell\to\infty$.
+\end{remark}
+
+\paragraph{Verification.} The divisibilities of Lemma~\ref{div} were checked symbolically for even $r\le60$ and odd
+$r\le31$. The ladders were checked with exact integer arithmetic by independent programs (Python and PARI/GP): the
+divisibilities, the offsets (also recomputed directly as residues), the factorisations of the first terms and the
+exponents, for $r\in\{2,4,6\}$ and $r\in\{3,5,7,9\}$. For Theorem~\ref{thmC}: identities (I) and (II) symbolically, the
+trivalence of $\Phi_k$ up to degree $625$, the certificates for $k\le6$ (up to $120\,311$ digits) and the full
+factorisation for $k\le1$ (true exponent $1.4567$ at $k=1$). For Theorem~\ref{thmP}: both identities symbolically,
+the invariance of the forms, the orbits (exact integers, $k\le8$ and beyond) with full factorisations of the first
+pairs, and the constants, by two independent programs. Theorem~\ref{thmE}: the identity for $r=7$, Lemma~\ref{tree}
+for odd $r\le31$, the $7$-valence of $Q(x^7)$ and five instances ($\ell=2,5,13,17,23$). The divisibility cores of Theorems~\ref{thmA}, \ref{thmB} and~\ref{thmC}
+(the iterated quintic) and the main inequality of Theorem~\ref{thmA} were formalised in Lean~4 with Mathlib (no
+\texttt{sorry}; only the axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}); Theorems~\ref{thmP}
+and~\ref{thmE} are not formalised. An independent referee (an AI agent without access to our working files) re-checked
+Theorems~\ref{thmA}, \ref{thmB} and the iterated quintic; Theorems~\ref{thmP} and~\ref{thmE} were re-checked by separate
+programs written independently of the ones that found them. The Lean files and all scripts are in the repository
+accompanying this note.
+
+\paragraph{Literature.} We checked the pages, discussion threads and proof-claim pages of problems \#367 and \#935 in
+\cite{EP}, the survey \cite{ShTi}, the paper arXiv:2601.22401 cited on the \#935 page, and the public repository of
+S.~Hughes, and searched the web and arXiv. We did not find Theorems~\ref{thmA}--\ref{thmC}, the identities of Theorem~\ref{thmP}, or the rational
+trivalent family; the method of Theorem~\ref{thmP} is that of \cite{Da82,El00}. The constructions are elementary, and parts may exist as folklore.
+
+\paragraph{Acknowledgement.} Claude (Anthropic) assisted with the constructions, the proofs and the verification.
+
+\begin{thebibliography}{99}
+\bibitem{AZ98} N.~Adrianov and A.~Zvonkin, Composition of plane trees, \emph{Acta Appl. Math.} 52 (1998).
+\bibitem{DBM18} J.~Anderson, I.~Bouw, O.~Ejder, N.~Girgin, V.~Karemaker and M.~Manes, Dynamical Belyi maps, in
+\emph{Women in Numbers Europe II}, AWM Series 11, Springer, 2018, 57--82.
+\bibitem{EP} T.~Bloom, \emph{Erd\H{o}s problems}, \url{https://www.erdosproblems.com}, problems 367 and 935, with
+discussion threads (accessed 2 December 2026).
+\bibitem{Da82} L.~V.~Danilov, The Diophantine equation $x^3-y^2=k$ and Hall's conjecture, \emph{Math. Notes} 32 (1982),
+617--618.
+\bibitem{dWvdW} B.~M.~M.~de Weger and C.~E.~van de Woestijne, On the power-free parts of consecutive integers,
+\emph{Acta Arith.} 90 (1999), 387--395.
+\bibitem{El00} N.~D.~Elkies, Rational points near curves and small nonzero $|x^3-y^2|$ via lattice reduction, in
+\emph{Algorithmic Number Theory (ANTS-IV)}, LNCS 1838, Springer, 2000, 33--63 (arXiv:math/0005139).
+\bibitem{ErGr80} P.~Erd\H{o}s and R.~L.~Graham, \emph{Old and new problems and results in combinatorial number theory},
+Monographies de L'Enseignement Math\'ematique 28, Gen\`eve, 1980.
+\bibitem{Hu26} S.~Hughes, comment of 10 June 2026 on the discussion thread of Erd\H{o}s problem \#367,
+\url{https://www.erdosproblems.com/forum/thread/367}.
+\bibitem{Hu26b} S.~Hughes, Lean~4 formalizations for Erd\H{o}s Problem \#367,
+\url{https://github.com/scottdhughes/erdos367} (commit of 10 June 2026).
+\bibitem{Gr98} A.~Granville, ABC allows us to count squarefrees, \emph{Internat. Math. Res. Notices} 1998, no.~19,
+991--1009.
+\bibitem{La93} M.~Langevin, Cas d'\'egalit\'e pour le th\'eor\`eme de Mason et applications de la conjecture $(abc)$,
+\emph{C. R. Acad. Sci. Paris S\'er. I Math.} 317 (1993), no.~5, 441--444.
+\bibitem{PZ15} F.~Pakovich and A.~K.~Zvonkin, Minimum degree of the difference of two polynomials over $\mathbb Q$.
+Part II: Davenport--Zannier pairs, arXiv:1509.07973.
+\bibitem{Pi00} K.~M.~Pilgrim, Dessins d'enfants and Hubbard trees, \emph{Ann. Sci. \'Ec. Norm. Sup\'er.} 33 (2000),
+671--693.
+\bibitem{ShTi} T.~N.~Shorey and R.~Tijdeman, Arithmetic properties of blocks of consecutive integers, in \emph{From
+Arithmetic to Zeta-Functions}, Springer, 2016, 455--471 (arXiv:1612.05438).
+\end{thebibliography}
+\end{document}

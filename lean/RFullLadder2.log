@@ -1,0 +1,3 @@
+'RFullLadder2.B_four_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RFullLadder2.step4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RFullLadder2.main_ineq2' depends on axioms: [propext, Classical.choice, Quot.sound]

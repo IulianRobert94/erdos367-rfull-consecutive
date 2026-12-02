@@ -1,0 +1,6 @@
+A == 164604*R and A(1) == 7^6: 1 1
+(y-1)^7 divides y A^7 - 7^42: 1  deg V = 36  V integral: 1  V(0) == 7^42: 1
+V squarefree: 1
+A + 7yA' == 164604 (y-1)^6: 1
+sum of |coefficients| of A = 718703   exponent (7*301-1)/(6*301) = 351/301
+general lemma R + r y R' = (y-1)^(r-1), R squarefree: checked for odd r <= 31

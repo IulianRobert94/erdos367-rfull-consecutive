@@ -1,0 +1,20 @@
+(I5) 27 y^5 L == A^5 m + g^6 : 1
+g invariant under (y,z)->(3y+z,17y+6z): 1
+(I3) 64x^3w + (x-w)^3(9x-w) == Q^2 : 1
+Q invariant under (x,w)->(x+2w,6x+13w): 1
+r=5 k=1 (y,z)=(1,6) g=-1 consecutive:1  digits N=9  cert/N^(5/4)=0.000559  true B5B5/N^(5/4)=0.0006  (N=156249999)
+r=5 k=2 (y,z)=(9,53) g=-1 consecutive:1  digits N=20  cert/N^(5/4)=0.000568  true B5B5/N^(5/4)=0.1073  (N=0)
+r=5 k=3 (y,z)=(80,471) g=-1 consecutive:1  digits N=31  cert/N^(5/4)=0.000568  true B5B5/N^(5/4)=0.0011  (N=0)
+r=5 k=4 (y,z)=(711,4186) g=-1 consecutive:1  digits N=43  cert/N^(5/4)=0.000568
+r=5 k=5 (y,z)=(6319,37203) g=-1 consecutive:1  digits N=54  cert/N^(5/4)=0.000568
+r=5 k=6 (y,z)=(56160,330641) g=-1 consecutive:1  digits N=66  cert/N^(5/4)=0.000568
+r=5 k=7 (y,z)=(499121,2938566) g=-1 consecutive:1  digits N=77  cert/N^(5/4)=0.000568
+r=5 k=8 (y,z)=(4435929,26116453) g=-1 consecutive:1  digits N=88  cert/N^(5/4)=0.000568
+r=3 k=1 (x,w)=(2,13) identity:1 digits=4 cert/n^(3/2)=1.254955  pair 6655,6656  true B3B3/n^(3/2)=1.2550
+r=3 k=2 (x,w)=(28,181) identity:1 digits=9 cert/n^(3/2)=1.240879  pair 254291967,254291968  true B3B3/n^(3/2)=1.2409
+r=3 k=3 (x,w)=(390,2521) identity:1 digits=13 cert/n^(3/2)=1.240807
+r=3 k=4 (x,w)=(5432,35113) identity:1 digits=18 cert/n^(3/2)=1.240806
+r=3 k=5 (x,w)=(75658,489061) identity:1 digits=23 cert/n^(3/2)=1.240806
+r=3 k=6 (x,w)=(1053780,6811741) identity:1 digits=27 cert/n^(3/2)=1.240806
+r=3 k=7 (x,w)=(14677262,94875313) identity:1 digits=32 cert/n^(3/2)=1.240806
+r=3 k=8 (x,w)=(204427888,1321442641) identity:1 digits=36 cert/n^(3/2)=1.240806
