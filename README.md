@@ -28,7 +28,7 @@ Previous bounds:
 
 As of 2 December 2026 that thread has no later comments, the problem page lists no proof claims, and we found no later work on arXiv.
 
-## Constructions (metoda folosită)
+## Constructions (method)
 
 - **Even r:** a ladder a_{j+1} = (2a_j − 1)^r. Each term is a perfect r-th power, and the integer just below it absorbs the previous pair, because 4a(a−1) divides (2a−1)^r − 1.
 - **r = 3 and r = 5:** Pell-type polynomial identities, in the spirit of Danilov (1982) and Elkies (2000):

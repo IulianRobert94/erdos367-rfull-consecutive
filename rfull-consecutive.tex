@@ -156,7 +156,7 @@ $v_2(a_{j+1}-1)=v_2(a_j-1)+1+v_2(r)$, which grows linearly in $j$. Once $v_2(a_j
 in $a_{j+1}-1$ lies in $B_r(a_{j+1}-1)$, and the step above improves to $P_{j+1}\ge2^{1+v_2(r)}a_{j+1}P_j$.
 Each step then gains $2^{1+v_2(r)}\ge4$, while the size estimate loses only $2^{r/(r-1)}\le 2^{4/3}<4$ per step;
 the net gain $2^{(1+v_2(r)-r/(r-1))j}$ is $(\log a_j)^{c_r+o(1)}$. (For $r=2$ the gain and the loss are both $4$,
-consistent with the Pell case.) Numerically, for $r=4$, $P_j/a_j^{4/3}=3.76,\ 11.8,\ 37.6$ for $j=1,2,3$. \qed
+consistent with the Pell case.) Numerically, for $r=4$, $P_j/a_j^{4/3}=3.70,\ 11.8,\ 37.6$ for $j=1,2,3$. \qed
 
 \section{Proof of Theorem \ref{thmP}}
 
@@ -180,7 +180,7 @@ $t^2-11\le25$ and $(t-9)^2+7<16.7$, so the bracket is below $420$ and the ratio 
 the limit value is $5.68\ldots\cdot10^{-4}$. Both $n_k$ and
 $n_k+1$ are negative ($A<0$, $m>0$, $L<0$ on the orbit), so $|n_k|$ and $|n_k+1|$ are consecutive positive integers. \qed
 
-\begin{remark}[metoda folosită]
+\begin{remark}[method]
 The identities come from Belyi maps with two poles of equal order that are conjugate over a real quadratic field,
 combined with the Pell equation, as in Danilov's and Elkies's constructions for Hall's conjecture \cite{Da82,El00}. For
 $r=5$ the map $27y^5L/g^6$ has ramification $[5,1^7]$ over $0$, $[5,5,1^2]$ over $1$ and $[6,6]$ over $\infty$; the
